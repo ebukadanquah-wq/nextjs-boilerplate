@@ -11,6 +11,7 @@ const NAV: NavItem[] = [
   { href: "/dashboard/universities", label: "Universities", icon: "Building2" },
   { href: "/dashboard/scholarships", label: "Scholarships", icon: "Award" },
   { href: "/dashboard/documents", label: "Documents", icon: "FileText" },
+  { href: "/dashboard/payments", label: "Payments", icon: "ScrollText" },
   { href: "/dashboard/notifications", label: "Notifications", icon: "Bell" },
   { href: "/dashboard/settings", label: "Settings", icon: "Settings" },
 ];

@@ -18,7 +18,7 @@ async function main() {
   const adminPassword = await bcrypt.hash("Admin@1234", 10);
   const studentPassword = await bcrypt.hash("Student@1234", 10);
 
-  const admin = await prisma.user.upsert({
+  await prisma.user.upsert({
     where: { email: "admin@dq-enroll.com" },
     update: {},
     create: {
