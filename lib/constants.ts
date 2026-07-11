@@ -5,7 +5,8 @@ export const SITE = {
     "DQ-ENROLL is an AI-powered university enrollment platform that helps students study abroad — from choosing a university to securing a visa.",
   url: process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000",
   email: "dqbukadezzenterprise@gmail.com",
-  phone: "+234 707 020 8151",
+  phone: "+97158 819 4103  +44 7769 377687
+",
   whatsapp: "+2347070208151",
   address: "NUMBER ONE OLD ONITSHA ROAD BEHIND WATER RESERVOIR ENUGU",
   mapEmbed:
