@@ -1,0 +1,335 @@
+// DQ-ENROLL Prisma schema
+// PostgreSQL + NextAuth (Auth.js) models + domain models.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ---------- Enums ----------
+
+enum Role {
+  ADMIN
+  STAFF
+  STUDENT
+}
+
+enum ApplicationStage {
+  DRAFT
+  SUBMITTED
+  UNDER_REVIEW
+  UNIVERSITY_REVIEW
+  OFFER_RECEIVED
+  VISA_PROCESSING
+  COMPLETED
+}
+
+enum DocumentType {
+  PASSPORT
+  WAEC_NECO
+  TRANSCRIPT
+  DEGREE
+  CV
+  RECOMMENDATION_LETTER
+  PERSONAL_STATEMENT
+  ENGLISH_TEST
+  BIRTH_CERTIFICATE
+  OTHER
+}
+
+enum DocumentStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+enum AppointmentStatus {
+  REQUESTED
+  CONFIRMED
+  CANCELLED
+  COMPLETED
+}
+
+enum PaymentStatus {
+  PENDING
+  PAID
+  FAILED
+  REFUNDED
+}
+
+enum NotificationType {
+  INFO
+  SUCCESS
+  WARNING
+  APPLICATION
+  DOCUMENT
+  PAYMENT
+}
+
+// ---------- NextAuth models ----------
+
+model Account {
+  id                String  @id @default(cuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String? @db.Text
+  access_token      String? @db.Text
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String? @db.Text
+  session_state     String?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model VerificationToken {
+  identifier String
+  token      String   @unique
+  expires    DateTime
+
+  @@unique([identifier, token])
+}
+
+// ---------- Domain models ----------
+
+model User {
+  id                 String    @id @default(cuid())
+  name               String?
+  email              String    @unique
+  emailVerified      DateTime?
+  image              String?
+  hashedPassword     String?
+  role               Role      @default(STUDENT)
+  createdAt          DateTime  @default(now())
+  updatedAt          DateTime  @updatedAt
+
+  // password reset
+  resetToken         String?
+  resetTokenExpiry   DateTime?
+
+  accounts      Account[]
+  sessions      Session[]
+  profile       StudentProfile?
+  applications  Application[]
+  documents     Document[]
+  appointments  Appointment[]
+  notifications Notification[]
+  payments      Payment[]
+  favorites     FavoriteUniversity[]
+  auditLogs     AuditLog[]
+}
+
+model StudentProfile {
+  id             String    @id @default(cuid())
+  userId         String    @unique
+  user           User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  phone          String?
+  dateOfBirth    DateTime?
+  nationality    String?
+  gender         String?
+  address        String?
+  city           String?
+  country        String?
+  bio            String?   @db.Text
+  educationLevel String?
+  gpa            String?
+  intendedIntake String?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+}
+
+model Country {
+  id           String       @id @default(cuid())
+  name         String       @unique
+  code         String       @unique
+  flag         String?
+  description  String?      @db.Text
+  visaSuccess  Int?
+  universities University[]
+  createdAt    DateTime     @default(now())
+}
+
+model University {
+  id                    String        @id @default(cuid())
+  name                  String
+  slug                  String        @unique
+  country               Country?      @relation(fields: [countryId], references: [id])
+  countryId             String?
+  city                  String?
+  logo                  String?
+  coverImage            String?
+  description           String?       @db.Text
+  programs              String[]
+  tuition               Int?
+  currency              String        @default("USD")
+  deadline              DateTime?
+  scholarshipsAvailable Boolean       @default(false)
+  requirements          String[]
+  website               String?
+  ranking               Int?
+  featured              Boolean       @default(false)
+  createdAt             DateTime      @default(now())
+  updatedAt             DateTime      @updatedAt
+
+  applications Application[]
+  scholarships Scholarship[]
+  favorites    FavoriteUniversity[]
+}
+
+model FavoriteUniversity {
+  id           String     @id @default(cuid())
+  userId       String
+  universityId String
+  user         User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  university   University @relation(fields: [universityId], references: [id], onDelete: Cascade)
+  createdAt    DateTime   @default(now())
+
+  @@unique([userId, universityId])
+}
+
+model Application {
+  id            String           @id @default(cuid())
+  userId        String
+  user          User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  universityId  String
+  university    University        @relation(fields: [universityId], references: [id])
+  program       String?
+  stage         ApplicationStage @default(DRAFT)
+  intake        String?
+  notes         String?          @db.Text
+  submittedAt   DateTime?
+  createdAt     DateTime         @default(now())
+  updatedAt     DateTime         @updatedAt
+
+  documents Document[]
+  payments  Payment[]
+}
+
+model Document {
+  id            String         @id @default(cuid())
+  userId        String
+  user          User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  applicationId String?
+  application   Application?   @relation(fields: [applicationId], references: [id], onDelete: SetNull)
+  type          DocumentType
+  status        DocumentStatus @default(PENDING)
+  url           String
+  publicId      String?
+  fileName      String?
+  reviewNote    String?
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+}
+
+model Scholarship {
+  id           String      @id @default(cuid())
+  title        String
+  slug         String      @unique
+  provider     String?
+  amount       String?
+  currency     String      @default("USD")
+  description  String?     @db.Text
+  eligibility  String?     @db.Text
+  deadline     DateTime?
+  country      String?
+  level        String?
+  link         String?
+  university   University?  @relation(fields: [universityId], references: [id])
+  universityId String?
+  createdAt    DateTime    @default(now())
+}
+
+model Appointment {
+  id        String            @id @default(cuid())
+  userId    String
+  user      User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  topic     String
+  notes     String?           @db.Text
+  scheduledAt DateTime
+  status    AppointmentStatus @default(REQUESTED)
+  meetingUrl String?
+  createdAt DateTime          @default(now())
+}
+
+model BlogPost {
+  id          String   @id @default(cuid())
+  title       String
+  slug        String   @unique
+  excerpt     String?  @db.Text
+  content     String   @db.Text
+  coverImage  String?
+  category    String?
+  tags        String[]
+  published   Boolean  @default(false)
+  author      String?
+  publishedAt DateTime?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Testimonial {
+  id        String   @id @default(cuid())
+  name      String
+  role      String?
+  country   String?
+  avatar    String?
+  quote     String   @db.Text
+  rating    Int      @default(5)
+  featured  Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
+
+model Notification {
+  id        String           @id @default(cuid())
+  userId    String
+  user      User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  type      NotificationType @default(INFO)
+  title     String
+  message   String           @db.Text
+  read      Boolean          @default(false)
+  link      String?
+  createdAt DateTime         @default(now())
+}
+
+model Payment {
+  id            String        @id @default(cuid())
+  userId        String
+  user          User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  applicationId String?
+  application   Application?  @relation(fields: [applicationId], references: [id], onDelete: SetNull)
+  amount        Int
+  currency      String        @default("USD")
+  status        PaymentStatus @default(PENDING)
+  provider      String        @default("stripe")
+  reference     String?
+  description   String?
+  createdAt     DateTime      @default(now())
+}
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  userId    String?
+  user      User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  action    String
+  entity    String?
+  entityId  String?
+  metadata  String?  @db.Text
+  createdAt DateTime @default(now())
+}

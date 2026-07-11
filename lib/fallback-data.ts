@@ -1,0 +1,127 @@
+// Static fallback content used when the database is unavailable
+// (e.g. during build/static generation or preview without a DB).
+
+export const FALLBACK_UNIVERSITIES = [
+  {
+    id: "fb-1",
+    name: "University of Toronto",
+    slug: "university-of-toronto",
+    city: "Toronto",
+    countryName: "Canada",
+    logo: null,
+    tuition: 45000,
+    currency: "USD",
+    scholarshipsAvailable: true,
+    programs: ["Computer Science", "Business", "Engineering"],
+    ranking: 21,
+    featured: true,
+  },
+  {
+    id: "fb-2",
+    name: "Technical University of Munich",
+    slug: "technical-university-of-munich",
+    city: "Munich",
+    countryName: "Germany",
+    logo: null,
+    tuition: 3000,
+    currency: "USD",
+    scholarshipsAvailable: true,
+    programs: ["Mechanical Engineering", "Data Science"],
+    ranking: 37,
+    featured: true,
+  },
+  {
+    id: "fb-3",
+    name: "University of Melbourne",
+    slug: "university-of-melbourne",
+    city: "Melbourne",
+    countryName: "Australia",
+    logo: null,
+    tuition: 40000,
+    currency: "USD",
+    scholarshipsAvailable: false,
+    programs: ["Medicine", "Law", "Arts"],
+    ranking: 14,
+    featured: true,
+  },
+  {
+    id: "fb-4",
+    name: "University College Dublin",
+    slug: "university-college-dublin",
+    city: "Dublin",
+    countryName: "Ireland",
+    logo: null,
+    tuition: 25000,
+    currency: "USD",
+    scholarshipsAvailable: true,
+    programs: ["Finance", "Nursing", "Computer Science"],
+    ranking: 171,
+    featured: true,
+  },
+];
+
+export const FALLBACK_SCHOLARSHIPS = [
+  {
+    id: "fs-1",
+    title: "Global Excellence Scholarship",
+    slug: "global-excellence-scholarship",
+    provider: "DQ-ENROLL Partners",
+    amount: "Up to $20,000",
+    country: "Multiple",
+    level: "Undergraduate & Postgraduate",
+    description: "Merit-based award for high-achieving international students.",
+  },
+  {
+    id: "fs-2",
+    title: "STEM Future Leaders Grant",
+    slug: "stem-future-leaders-grant",
+    provider: "Tech Universities Alliance",
+    amount: "Full Tuition",
+    country: "Germany",
+    level: "Postgraduate",
+    description: "For outstanding students in science and engineering fields.",
+  },
+  {
+    id: "fs-3",
+    title: "Women in Leadership Award",
+    slug: "women-in-leadership-award",
+    provider: "DQ-ENROLL Foundation",
+    amount: "$10,000",
+    country: "Canada",
+    level: "Undergraduate",
+    description: "Empowering the next generation of women leaders.",
+  },
+];
+
+export const FALLBACK_TESTIMONIALS = [
+  {
+    id: "ft-1",
+    name: "Amara Okoye",
+    role: "MSc Data Science",
+    country: "Germany",
+    avatar: null,
+    quote:
+      "DQ-ENROLL took the stress out of everything. I got my visa and a scholarship I didn't even know existed!",
+    rating: 5,
+  },
+  {
+    id: "ft-2",
+    name: "Daniel Mensah",
+    role: "BEng Mechanical Engineering",
+    country: "Canada",
+    avatar: null,
+    quote:
+      "From application to landing in Toronto, the team guided me at every step. Highly recommended.",
+    rating: 5,
+  },
+  {
+    id: "ft-3",
+    name: "Fatima Bello",
+    role: "MBA",
+    country: "United Kingdom",
+    avatar: null,
+    quote:
+      "The dashboard made tracking my documents and deadlines effortless. Truly study abroad without stress.",
+    rating: 5,
+  },
+];
