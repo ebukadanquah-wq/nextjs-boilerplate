@@ -1,13 +1,13 @@
 export const SITE = {
-  name: "DQ-ENROLL",
+  name: "DQ-BUKADEZZ ENTERPRISE",
   tagline: "Study Abroad Without Stress",
   description:
     "DQ-ENROLL is an AI-powered university enrollment platform that helps students study abroad — from choosing a university to securing a visa.",
   url: process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000",
   email: "hello@dq-enroll.com",
-  phone: "+234 800 000 0000",
-  whatsapp: "+2348000000000",
-  address: "12 Enrollment Avenue, Lagos, Nigeria",
+  phone: "+234 707 020 8151",
+  whatsapp: "+2347070208151",
+  address: "NUMBER ONE OLD ONITSHA ROAD BEHIND WATER RESERVOIR ENUGU",
   mapEmbed:
     "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d31710.9!2d3.379!3d6.524!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zTGFnb3M!5e0!3m2!1sen!2sng!4v1700000000000",
 };
