@@ -10,7 +10,8 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   const items = [
-    { icon: Phone, label: "Phone", value: SITE.phone, href: `tel:${SITE.phone.replace(/\s/g, "")}` },
+    { icon: Phone, label: "Phone (NG)", value: SITE.phone, href: `tel:${SITE.phone.replace(/\s/g, "")}` },
+    { icon: Phone, label: "Phone (UAE)", value: "+971 58 819 4103", href: "tel:+971588194103" },
     {
       icon: MessageCircle,
       label: "WhatsApp",
